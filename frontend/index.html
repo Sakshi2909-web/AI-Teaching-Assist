@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnMate AI | Smart Learning Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <b>LearnMate AI</b>
+        <small>Teaching Assistant</small>
+      </div>
+    </div>
+
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" id="navDashboard">▦ &nbsp; Dashboard</button>
+    <button class="nav" id="navChat">▣ &nbsp; AI Chat</button>
+    <button class="nav" id="navDocs">▤ &nbsp; Study Materials</button>
+    <button class="nav" id="navQuiz">📝 &nbsp; Take Quiz</button>
+
+    <div class="side-bottom">
+      <div class="user-card">
+        <div class="avatar" id="avatar">U</div>
+        <div>
+          <b id="userName">Guest</b>
+          <small id="userRole">Not signed in</small>
+        </div>
+      </div>
+      <button class="logout" id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- LOGIN / REGISTER -->
+    <section id="authView" class="auth-wrap">
+
+      <div class="auth-hero">
+        <div class="hero-brand">
+          <div class="brand-icon">✦</div>
+          <span>LearnMate AI</span>
+        </div>
+
+        <div class="hero-content">
+          <span class="hero-tag">YOUR SMART LEARNING PARTNER</span>
+
+          <h1>
+            Learn Smarter.<br>
+            Grow Faster.
+          </h1>
+
+          <p>
+            Your personal AI-powered learning space.
+            Explore study materials, ask questions and
+            test your knowledge with intelligent quizzes.
+          </p>
+
+          <div class="hero-features">
+
+            <div class="hero-feature">
+              <span>✦</span>
+              <div>
+                <b>AI-Powered Learning</b>
+                <small>Get answers from your study materials.</small>
+              </div>
+            </div>
+
+            <div class="hero-feature">
+              <span>▤</span>
+              <div>
+                <b>Smart Study Materials</b>
+                <small>Access teacher-uploaded PDF notes.</small>
+              </div>
+            </div>
+
+            <div class="hero-feature">
+              <span>✓</span>
+              <div>
+                <b>Interactive Quizzes</b>
+                <small>Practice and check your knowledge.</small>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <p class="hero-footer">
+          Learn something new every day.
+        </p>
+      </div>
+
+      <!-- RIGHT FORM -->
+      <div class="auth-form-side">
+        <div class="auth-card">
+
+          <div class="auth-welcome-icon">✦</div>
+          <p class="eyebrow">WELCOME TO LEARNMATE AI</p>
+
+          <h1>Welcome back!</h1>
+
+          <p class="muted">
+            Sign in to continue your learning journey.
+          </p>
+
+          <div class="tabs">
+            <button class="tab selected" id="loginTab" type="button">Login</button>
+            <button class="tab" id="registerTab" type="button">Register</button>
+          </div>
+
+          <form id="authForm">
+
+            <div class="field" id="nameField" hidden>
+              <label for="name">Full name</label>
+              <input id="name" placeholder="Enter your full name">
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" type="email" required placeholder="you@example.com">
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" type="password" required placeholder="Enter your password">
+            </div>
+
+            <div class="field" id="roleField" hidden>
+              <label for="role">Account type</label>
+              <select id="role">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+              </select>
+            </div>
+
+            <button class="primary full" id="authSubmit" type="submit">
+              Login
+            </button>
+
+          </form>
+
+          <p class="status" id="authStatus"></p>
+
+          <div class="auth-bottom">
+            Secure AI-powered learning platform
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE -->
+    <section id="workspaceView" hidden>
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">LEARNING WORKSPACE</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+
+        <div class="online">
+          <span></span>
+          AI assistant ready
+        </div>
+      </header>
+
+      <!-- ROLE-BASED DASHBOARD -->
+      <section id="dashboardPage">
+
+        <!-- TEACHER DASHBOARD -->
+        <div id="teacherDashboard" hidden>
+          <div class="list-card">
+            <h2>Welcome, Teacher!</h2>
+            <p class="muted">
+              Manage your study materials and help students learn.
+            </p>
+
+            <div class="dashboard-actions">
+              <button class="primary" id="teacherUploadBtn" type="button">
+                Upload Study Material
+              </button>
+
+              <button class="secondary" id="teacherDocsBtn" type="button">
+                View Uploaded Documents
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDENT DASHBOARD -->
+        <div id="studentDashboard" hidden>
+          <div class="list-card">
+            <h2>Welcome, Student!</h2>
+            <p class="muted">
+              Explore study materials and test your knowledge with AI quizzes.
+            </p>
+
+            <div class="dashboard-actions">
+              <button class="primary" id="studentMaterialsBtn" type="button">
+                Explore Study Materials
+              </button>
+
+              <button class="secondary" id="studentQuizBtn" type="button">
+                Generate Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- CHAT -->
+      <section id="chatPage" class="chat-layout" hidden>
+
+        <div class="chat-intro">
+          <div class="spark">✦</div>
+          <h1>What would you like to learn?</h1>
+          <p>Ask a question based on the PDFs uploaded by your teacher.</p>
+        </div>
+
+        <div class="chat-panel">
+
+          <div id="chatMessages" class="messages">
+            <div class="message assistant">
+              <div class="bubble">
+                Hello! Ask me anything about your uploaded study materials.
+              </div>
+            </div>
+          </div>
+
+          <form id="chatForm" class="chat-input">
+            <input id="question" placeholder="Ask a question about your notes..." required>
+            <button class="send" type="submit">➤</button>
+          </form>
+
+          <div class="hint">
+            AI answers are generated from the documents available in the knowledge base.
+          </div>
+
+        </div>
+      </section>
+
+      <!-- DOCUMENTS -->
+      <section id="docsPage" hidden>
+
+        <div class="docs-grid">
+
+          <div class="upload-card" id="uploadCard">
+            <div class="upload-icon">⇧</div>
+            <h3>Upload study material</h3>
+            <p>Teachers can upload PDF notes for students to explore.</p>
+
+            <form id="uploadForm">
+              <input type="file" id="pdfFile" accept="application/pdf,.pdf" required>
+              <button class="primary full" type="submit">Upload PDF</button>
+            </form>
+
+            <p class="status" id="uploadStatus"></p>
+          </div>
+
+          <div class="list-card">
+
+            <div class="card-head">
+              <div>
+                <h3 id="documentsHeading">Study Materials</h3>
+                <p class="muted" id="documentsSubheading">
+                  PDFs available in your learning workspace
+                </p>
+              </div>
+
+              <button class="secondary" id="refreshDocs" type="button">
+                Refresh
+              </button>
+            </div>
+
+            <div id="documentList" class="document-list">
+              <p class="muted">Sign in to view documents.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="quizPage" hidden>
+
+        <div class="list-card">
+
+          <div class="card-head">
+            <div>
+              <h3>AI Quiz Generator</h3>
+              <p class="muted">
+                Test your knowledge using teacher-uploaded PDFs.
+              </p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="quizDocument">Select Study Material</label>
+            <select id="quizDocument">
+              <option value="">Select a PDF</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="questionCount">Number of Questions</label>
+            <select id="questionCount">
+              <option value="5">5 Questions</option>
+              <option value="10">10 Questions</option>
+            </select>
+          </div>
+
+          <button class="primary" id="generateQuiz" type="button">
+            Generate Quiz
+          </button>
+
+          <p class="status" id="quizStatus"></p>
+
+          <div id="quizQuestions"></div>
+
+          <button class="primary" id="submitQuiz" type="button" hidden>
+            Submit Quiz
+          </button>
+
+          <div id="quizResult"></div>
+
+        </div>
+      </section>
+
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

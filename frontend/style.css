@@ -1,0 +1,1003 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --ink: #17233b;
+    --muted: #78849b;
+    --line: #e7ebf2;
+    --purple: #6558e8;
+    --purple-dark: #5143d5;
+    --light-purple: #f0edff;
+    --bg: #f6f8fc;
+    --white: #ffffff;
+    --success: #29b982;
+    --shadow: 0 12px 35px rgba(35, 45, 90, 0.07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* =========================================
+   2. SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 248px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.97);
+    border-right: 1px solid var(--line);
+    padding: 27px 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 0 25px rgba(40,45,90,0.025);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 55px 5px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #796bff, #5143d5);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    box-shadow: 0 6px 15px rgba(101,88,232,0.25);
+}
+
+.brand b {
+    display: block;
+    font: 800 16px 'Manrope', sans-serif;
+}
+
+.brand small,
+.user-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.side-label,
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    font-weight: 800;
+    color: #929bb0;
+}
+
+.side-label {
+    margin: 0 0 12px 10px;
+}
+
+.nav {
+    border: 0;
+    background: transparent;
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 11px;
+    color: #66728a;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 4px 0;
+    transition: 0.25s ease;
+}
+
+.nav:hover {
+    background: var(--light-purple);
+    color: var(--purple);
+    transform: translateX(3px);
+}
+
+.nav.active {
+    background: linear-gradient(100deg, #eeeaff, #f6f3ff);
+    color: var(--purple);
+    box-shadow: inset 3px 0 0 var(--purple);
+}
+
+.side-bottom {
+    margin-top: auto;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 8px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #eae8ff;
+    color: var(--purple);
+    font-weight: 800;
+}
+
+.logout {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: white;
+    padding: 11px;
+    border-radius: 9px;
+    color: #657087;
+    transition: 0.2s;
+}
+
+.logout:hover {
+    color: #d04c5a;
+    border-color: #f1c8ce;
+    background: #fff7f8;
+}
+
+/* =========================================
+   3. MAIN WORKSPACE
+========================================= */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 34px 5vw;
+    background:
+        radial-gradient(circle at 90% 5%, #eceaff 0, transparent 28%),
+        var(--bg);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding: 22px 0;
+}
+
+.topbar h2 {
+    font: 800 27px 'Manrope', sans-serif;
+    margin: 6px 0;
+}
+
+.eyebrow {
+    color: var(--purple);
+}
+
+.online {
+    font-size: 12px;
+    color: #64718a;
+}
+
+.online span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* =========================================
+   4. LOGIN / REGISTER SPLIT SCREEN
+========================================= */
+
+.auth-wrap {
+    min-height: 100vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    padding: 0;
+    margin: 0;
+    background: white;
+    overflow: hidden;
+}
+
+/* Hide sidebar during authentication */
+
+.app-shell:has(#authView:not([hidden])) {
+    display: block;
+}
+
+.app-shell:has(#authView:not([hidden])) .sidebar {
+    display: none;
+}
+
+.app-shell:has(#authView:not([hidden])) .main {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+}
+
+/* LEFT HERO PANEL */
+
+.auth-hero {
+    min-height: 100vh;
+    padding: 55px 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+
+    background:
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,.20), transparent 28%),
+        radial-gradient(circle at 15% 90%, rgba(153,139,255,.4), transparent 35%),
+        linear-gradient(140deg, #5143d5, #7165ec 55%, #8b7cf6);
+}
+
+.hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.hero-brand .brand-icon {
+    background: white;
+    color: var(--purple);
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.hero-content h1 {
+    font: 800 clamp(40px, 5vw, 62px)/1.15 'Manrope', sans-serif;
+    margin: 25px 0;
+    color: white;
+}
+
+.hero-content > p {
+    color: rgba(255,255,255,.83);
+    line-height: 1.8;
+    font-size: 16px;
+    max-width: 470px;
+}
+
+.hero-features {
+    margin-top: 42px;
+    display: grid;
+    gap: 22px;
+}
+
+.hero-feature {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.hero-feature > span {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(255,255,255,.16);
+    font-size: 20px;
+}
+
+.hero-feature b,
+.hero-feature small {
+    display: block;
+}
+
+.hero-feature b {
+    font-size: 14px;
+}
+
+.hero-feature small {
+    color: rgba(255,255,255,.75);
+    margin-top: 5px;
+}
+
+.hero-footer {
+    color: rgba(255,255,255,.75);
+    font-size: 13px;
+}
+
+/* RIGHT LOGIN PANEL */
+
+.auth-form-side {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px;
+    background: #fafaff;
+}
+
+.auth-form-side .auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+}
+
+.auth-welcome-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: #eeebff;
+    color: var(--purple);
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.auth-form-side .auth-card h1 {
+    font: 800 34px 'Manrope', sans-serif;
+    color: #202342;
+    margin: 10px 0;
+}
+
+.auth-form-side .muted {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   5. FORM ELEMENTS
+========================================= */
+
+.tabs {
+    display: flex;
+    background: #f1f0f9;
+    padding: 5px;
+    border-radius: 11px;
+    margin: 24px 0 25px;
+}
+
+.tab {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 11px;
+    border-radius: 8px;
+    color: #7d879b;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.tab.selected {
+    background: white;
+    color: var(--purple);
+    box-shadow: 0 2px 8px rgba(40,40,80,0.08);
+    font-weight: 700;
+}
+
+.field {
+    margin: 18px 0;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #343953;
+    margin-bottom: 8px;
+}
+
+.field input,
+.field select,
+.chat-input input,
+#quizDocument,
+#questionCount {
+    width: 100%;
+    border: 1px solid #dfe3ef;
+    border-radius: 10px;
+    padding: 13px 15px;
+    background: #fbfcff;
+    color: var(--ink);
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.chat-input input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 4px rgba(101,88,232,0.10);
+}
+
+/* =========================================
+   6. BUTTONS
+========================================= */
+
+.primary {
+    background: linear-gradient(110deg, #7567f5, #5546d8);
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: 0.25s ease;
+    box-shadow: 0 6px 16px rgba(101,88,232,0.18);
+}
+
+.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(101,88,232,0.25);
+}
+
+.primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.full {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.secondary {
+    background: white;
+    border: 1px solid #dedafc;
+    padding: 10px 15px;
+    border-radius: 9px;
+    color: var(--purple);
+}
+
+.status {
+    font-size: 12px;
+    color: var(--purple);
+    min-height: 17px;
+    margin-top: 12px;
+}
+
+.auth-bottom {
+    text-align: center;
+    color: #9994aa;
+    font-size: 12px;
+    margin-top: 28px;
+}
+
+/* =========================================
+   7. CHAT PAGE
+========================================= */
+
+.chat-layout {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 15px 30px 35px;
+}
+
+.chat-intro {
+    text-align: center;
+    margin: 65px 0 28px;
+}
+
+.spark {
+    margin: auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: var(--light-purple);
+    color: var(--purple);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.chat-intro h1 {
+    font: 800 30px 'Manrope', sans-serif;
+    margin: 15px 0 8px;
+}
+
+.chat-intro p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.chat-panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.messages {
+    height: 340px;
+    overflow: auto;
+    padding: 23px;
+}
+
+.message {
+    display: flex;
+    margin: 10px 0;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.bubble {
+    max-width: 78%;
+    padding: 13px 16px;
+    border-radius: 13px;
+    background: #f2efff;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+}
+
+.user .bubble {
+    background: #eeeaff;
+    color: #3e36a3;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+    padding: 14px 17px;
+    border-top: 1px solid var(--line);
+}
+
+.chat-input input {
+    border: 0;
+    background: #f7f8fb;
+}
+
+.send {
+    width: 48px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--purple);
+    color: white;
+    font-size: 19px;
+}
+
+.hint {
+    text-align: center;
+    color: #a0a8b8;
+    font-size: 10px;
+    padding: 0 10px 13px;
+}
+
+/* =========================================
+   8. DOCUMENTS PAGE
+========================================= */
+
+.docs-grid {
+    display: grid;
+    grid-template-columns: minmax(250px,.8fr) minmax(320px,1.2fr);
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.upload-card,
+.list-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    transition: 0.2s;
+}
+
+.upload-card:hover,
+.list-card:hover {
+    box-shadow: 0 14px 38px rgba(40,45,90,0.09);
+}
+
+.upload-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--light-purple);
+    color: var(--purple);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.upload-card h3,
+.list-card h3 {
+    font: 700 17px 'Manrope', sans-serif;
+    color: var(--ink);
+    margin: 16px 0 5px;
+}
+
+.upload-card p,
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.upload-card input[type="file"] {
+    width: 100%;
+    font-size: 12px;
+    margin: 17px 0;
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card-head h3 {
+    margin: 0;
+}
+
+.document {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.document:last-child {
+    border: 0;
+}
+
+.document small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.tag {
+    font-size: 10px;
+    background: #eaf8f1;
+    color: #239568;
+    border-radius: 20px;
+    padding: 5px 8px;
+    height: max-content;
+}
+
+/* =========================================
+   9. QUIZ PAGE
+========================================= */
+
+#quizPage {
+    padding: 25px 30px 35px;
+}
+
+#quizPage > .list-card {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+#quizQuestions {
+    margin-top: 25px;
+}
+
+#quizQuestions .list-card {
+    background: #fbfaff;
+    border: 1px solid #e9e5ff;
+    margin: 16px 0;
+}
+
+#quizQuestions label {
+    display: block;
+    border: 1px solid #e8e8f1;
+    border-radius: 9px;
+    margin: 9px 0;
+    padding: 12px;
+    background: white;
+    cursor: pointer;
+}
+
+#quizQuestions label:hover {
+    background: #f3f0ff;
+    border-color: #b9b0ff;
+}
+
+#quizResult {
+    margin-top: 22px;
+}
+
+#quizResult .list-card {
+    background: #f5f3ff;
+    border-color: #ddd7ff;
+}
+
+/* =========================================
+   10. ANIMATIONS
+========================================= */
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+
+    .auth-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-hero {
+        min-height: auto;
+        padding: 35px 28px;
+        gap: 45px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-footer {
+        display: none;
+    }
+
+    .auth-form-side {
+        min-height: auto;
+        padding: 35px 20px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .sidebar {
+        width: 68px;
+        padding: 18px 9px;
+    }
+
+    .brand {
+        margin: 0 0 35px;
+        justify-content: center;
+    }
+
+    .brand > div:last-child,
+    .side-label,
+    .user-card > div:last-child,
+    .logout {
+        display: none;
+    }
+
+    .nav {
+        font-size: 0;
+        height: 44px;
+        text-align: center;
+        padding: 8px;
+    }
+
+    .side-bottom .user-card {
+        padding: 8px 0;
+        justify-content: center;
+    }
+
+    .main {
+        padding: 22px 16px;
+    }
+
+    .docs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .online {
+        display: none;
+    }
+
+    .topbar {
+        padding: 20px;
+    }
+
+    .chat-layout,
+    #quizPage {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .auth-hero {
+        padding: 28px 22px;
+    }
+
+    .hero-content h1 {
+        font-size: 35px;
+    }
+
+    .auth-form-side .auth-card {
+        padding: 5px;
+    }
+
+    .card-head {
+        align-items: flex-start;
+    }
+
+    .chat-intro h1 {
+        font-size: 24px;
+    }
+}
+
+/* =================================
+   FONT SIZE UPGRADE
+================================= */
+
+/* General text */
+body {
+    font-size: 15px;
+}
+
+/* Brand */
+.brand b {
+    font-size: 18px;
+}
+
+.brand small {
+    font-size: 12px;
+}
+
+/* Left hero section */
+.hero-brand {
+    font-size: 24px;
+}
+
+.hero-tag {
+    font-size: 13px;
+}
+
+.hero-content h1 {
+    font-size: clamp(46px, 5vw, 68px);
+}
+
+.hero-content > p {
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.hero-feature b {
+    font-size: 16px;
+}
+
+.hero-feature small {
+    font-size: 14px;
+}
+
+.hero-footer {
+    font-size: 14px;
+}
+
+/* Login section */
+.auth-form-side .auth-card h1 {
+    font-size: 38px;
+}
+
+.auth-form-side .muted {
+    font-size: 15px;
+}
+
+.auth-form-side .eyebrow {
+    font-size: 12px;
+}
+
+.tab {
+    font-size: 14px;
+}
+
+.field label {
+    font-size: 14px;
+}
+
+.field input,
+.field select {
+    font-size: 15px;
+    padding: 15px;
+}
+
+.primary {
+    font-size: 15px;
+}
+
+/* Dashboard */
+.topbar h2 {
+    font-size: 30px;
+}
+
+.chat-intro h1 {
+    font-size: 34px;
+}
+
+.chat-intro p {
+    font-size: 15px;
+}
+
+.bubble {
+    font-size: 15px;
+}
+
+.nav {
+    font-size: 14px;
+}
+
+.upload-card h3,
+.list-card h3 {
+    font-size: 19px;
+}
+
+.upload-card p,
+.muted {
+    font-size: 14px;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-content > p {
+        font-size: 15px;
+    }
+}
