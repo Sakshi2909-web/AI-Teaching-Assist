@@ -14,3 +14,4 @@ google-genai
 pinecone
 groq
 psycopg2-binary
+email-validator
