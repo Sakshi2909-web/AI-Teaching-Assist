@@ -1,0 +1,16 @@
+
+fastapi
+uvicorn
+streamlit
+python-dotenv
+sqlalchemy
+pydantic
+pydantic-settings
+python-multipart
+pypdf
+passlib[bcrypt]
+python-jose[cryptography]
+google-genai
+pinecone
+groq
+psycopg2-binary
