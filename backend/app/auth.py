@@ -19,7 +19,7 @@ if not SECRET_KEY:
     raise RuntimeError("SECRET_KEY missing in .env")
 
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
+ACCESS_TOKEN_EXPIRE_MINUTES = 10080
 
 pwd_context = CryptContext(
     schemes=["bcrypt"],
