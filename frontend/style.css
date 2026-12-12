@@ -1147,9 +1147,7 @@ body {
         padding: 25px 16px;
     }
 }
-
 /* MOBILE ACCOUNT AND LOGOUT VISIBILITY */
-
 @media (max-width: 760px) {
 
     .user-card > div:last-child {
